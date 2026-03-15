@@ -15,7 +15,6 @@ body {
   flex-direction:column;
   align-items:center;
   padding:40px 20px;
-  transition: background 1s ease;
 }
 
 .bg {
@@ -38,7 +37,32 @@ body {
 
 h1 { font-size:32px; margin-bottom:8px; text-align:center; }
 h1 span { color:#1E90FF; }
-.subtitle { opacity:0.6; margin-bottom:30px; text-align:center; }
+.subtitle { opacity:0.6; margin-bottom:20px; text-align:center; }
+
+/* ЯЗЫК ИНТЕРФЕЙСА */
+.lang-bar {
+  display:flex;
+  gap:8px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.lang-btn {
+  padding:6px 14px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.05);
+  color:white;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  font-size:12px;
+  transition:0.3s;
+  backdrop-filter:blur(10px);
+}
+
+.lang-btn:hover { border-color:rgba(30,144,255,0.6); }
+.lang-btn.active { background:#1E90FF; border-color:#1E90FF; }
 
 .countries {
   display:flex;
@@ -120,7 +144,6 @@ input {
   color:white;
   font-family:'Poppins',sans-serif;
   font-size:14px;
-  backdrop-filter:blur(10px);
 }
 
 input:focus { outline:none; border-color:#1E90FF; }
@@ -145,7 +168,18 @@ button#send:hover { box-shadow:0 0 20px rgba(30,144,255,0.5); }
 <div class="bg" id="bg"></div>
 
 <h1>🌍 Student <span>Abroad</span> Assistant</h1>
-<p class="subtitle">AI помощник для иностранных студентов</p>
+<p class="subtitle" id="subtitle">AI помощник для иностранных студентов</p>
+
+<!-- ВЫБОР ЯЗЫКА ИНТЕРФЕЙСА -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('ru', this)">🇷🇺 Рус</button>
+  <button class="lang-btn" onclick="setLang('en', this)">🇬🇧 Eng</button>
+  <button class="lang-btn" onclick="setLang('tr', this)">🇹🇷 Türkçe</button>
+  <button class="lang-btn" onclick="setLang('it', this)">🇮🇹 Italiano</button>
+  <button class="lang-btn" onclick="setLang('de', this)">🇩🇪 Deutsch</button>
+  <button class="lang-btn" onclick="setLang('fr', this)">🇫🇷 Français</button>
+  <button class="lang-btn" onclick="setLang('ar', this)">🇸🇦 العربية</button>
+</div>
 
 <div class="countries">
   <div class="country-card active" onclick="setCountry(this, 'Turkey')">
@@ -171,7 +205,7 @@ button#send:hover { box-shadow:0 0 20px rgba(30,144,255,0.5); }
 </div>
 
 <div class="chat-box" id="chat">
-  <div class="msg ai">👋 Привет! Выбери страну и задай любой вопрос — про культуру, документы, язык или университет. Я помогу!</div>
+  <div class="msg ai" id="welcome-msg">👋 Привет! Выбери страну и задай любой вопрос — про культуру, документы, язык или университет. Я помогу!</div>
 </div>
 
 <div class="input-row">
@@ -190,8 +224,101 @@ const backgrounds = {
   'France': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1920&q=80'
 };
 
+const translations = {
+  ru: {
+    subtitle: 'AI помощник для иностранных студентов',
+    welcome: '👋 Привет! Выбери страну и задай любой вопрос — про культуру, документы, язык или университет. Я помогу!',
+    placeholder: 'Задай вопрос...',
+    send: 'Отправить',
+    thinking: '⏳ Думаю...',
+    error: '❌ Ошибка. Попробуй ещё раз.',
+    countries: ['Турция', 'Италия', 'Германия', 'США', 'Франция'],
+    lang: 'ru'
+  },
+  en: {
+    subtitle: 'AI assistant for international students',
+    welcome: '👋 Hello! Choose a country and ask any question — about culture, documents, language or university. I will help!',
+    placeholder: 'Ask a question...',
+    send: 'Send',
+    thinking: '⏳ Thinking...',
+    error: '❌ Error. Please try again.',
+    countries: ['Turkey', 'Italy', 'Germany', 'USA', 'France'],
+    lang: 'en'
+  },
+  tr: {
+    subtitle: 'Uluslararası öğrenciler için AI asistan',
+    welcome: '👋 Merhaba! Bir ülke seç ve kültür, belgeler, dil veya üniversite hakkında herhangi bir soru sor. Yardımcı olacağım!',
+    placeholder: 'Soru sor...',
+    send: 'Gönder',
+    thinking: '⏳ Düşünüyorum...',
+    error: '❌ Hata. Lütfen tekrar deneyin.',
+    countries: ['Türkiye', 'İtalya', 'Almanya', 'ABD', 'Fransa'],
+    lang: 'tr'
+  },
+  it: {
+    subtitle: 'Assistente AI per studenti internazionali',
+    welcome: '👋 Ciao! Scegli un paese e fai qualsiasi domanda — sulla cultura, i documenti, la lingua o l\'università. Ti aiuterò!',
+    placeholder: 'Fai una domanda...',
+    send: 'Invia',
+    thinking: '⏳ Sto pensando...',
+    error: '❌ Errore. Riprova.',
+    countries: ['Turchia', 'Italia', 'Germania', 'USA', 'Francia'],
+    lang: 'it'
+  },
+  de: {
+    subtitle: 'KI-Assistent für internationale Studierende',
+    welcome: '👋 Hallo! Wähle ein Land und stelle eine Frage — über Kultur, Dokumente, Sprache oder Universität. Ich helfe dir!',
+    placeholder: 'Frage stellen...',
+    send: 'Senden',
+    thinking: '⏳ Ich denke...',
+    error: '❌ Fehler. Bitte versuche es erneut.',
+    countries: ['Türkei', 'Italien', 'Deutschland', 'USA', 'Frankreich'],
+    lang: 'de'
+  },
+  fr: {
+    subtitle: 'Assistant IA pour étudiants internationaux',
+    welcome: '👋 Bonjour! Choisissez un pays et posez n\'importe quelle question — sur la culture, les documents, la langue ou l\'université. Je vous aiderai!',
+    placeholder: 'Posez une question...',
+    send: 'Envoyer',
+    thinking: '⏳ Je réfléchis...',
+    error: '❌ Erreur. Veuillez réessayer.',
+    countries: ['Turquie', 'Italie', 'Allemagne', 'États-Unis', 'France'],
+    lang: 'fr'
+  },
+  ar: {
+    subtitle: 'مساعد الذكاء الاصطناعي للطلاب الدوليين',
+    welcome: '👋 مرحباً! اختر دولة واطرح أي سؤال — حول الثقافة أو الوثائق أو اللغة أو الجامعة. سأساعدك!',
+    placeholder: 'اطرح سؤالاً...',
+    send: 'إرسال',
+    thinking: '⏳ أفكر...',
+    error: '❌ خطأ. حاول مرة أخرى.',
+    countries: ['تركيا', 'إيطاليا', 'ألمانيا', 'الولايات المتحدة', 'فرنسا'],
+    lang: 'ar'
+  }
+};
+
 let currentCountry = 'Turkey';
+let currentLang = 'ru';
+
 document.getElementById('bg').style.backgroundImage = `url('${backgrounds['Turkey']}')`;
+
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const t = translations[lang];
+  document.getElementById('subtitle').textContent = t.subtitle;
+  document.getElementById('input').placeholder = t.placeholder;
+  document.getElementById('send').textContent = t.send;
+  document.getElementById('welcome-msg').textContent = t.welcome;
+  const names = document.querySelectorAll('.country-card .name');
+  names.forEach((n, i) => n.textContent = t.countries[i]);
+  if (lang === 'ar') {
+    document.body.style.direction = 'rtl';
+  } else {
+    document.body.style.direction = 'ltr';
+  }
+}
 
 function setCountry(card, country) {
   document.querySelectorAll('.country-card').forEach(c => c.classList.remove('active'));
@@ -206,15 +333,17 @@ async function sendMsg() {
   const text = input.value.trim();
   if (!text) return;
 
+  const t = translations[currentLang];
+
   chat.innerHTML += `<div class="msg user">${text}</div>`;
-  chat.innerHTML += `<div class="msg ai" id="loading">⏳ Думаю...</div>`;
+  chat.innerHTML += `<div class="msg ai" id="loading">${t.thinking}</div>`;
   input.value = '';
   chat.scrollTop = chat.scrollHeight;
 
-  const systemPrompt = `Ты AI помощник для иностранных студентов в ${currentCountry}. 
-  Помогай с вопросами про культуру, документы, язык и университет.
-  Отвечай кратко, дружелюбно и по делу.
-  Отвечай на том языке на котором задан вопрос.`;
+  const systemPrompt = `You are an AI assistant for international students in ${currentCountry}.
+  Help with questions about culture, documents, language and university life.
+  Always respond in the same language as the user's message.
+  Be friendly, concise and helpful.`;
 
   try {
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -240,7 +369,7 @@ async function sendMsg() {
     chat.scrollTop = chat.scrollHeight;
   } catch(e) {
     document.getElementById('loading').remove();
-    chat.innerHTML += `<div class="msg ai">❌ Ошибка. Попробуй ещё раз.</div>`;
+    chat.innerHTML += `<div class="msg ai">${t.error}</div>`;
   }
 }
 </script>
