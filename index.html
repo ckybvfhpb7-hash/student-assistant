@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Abroad Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body { background:#0f0f0f; color:white; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:40px 20px; }
+h1 { font-size:32px; margin-bottom:8px; text-align:center; }
+h1 span { color:#1E90FF; }
+.subtitle { opacity:0.6; margin-bottom:30px; text-align:center; }
+.controls { display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; justify-content:center; }
+select { padding:10px 16px; background:#1e1e1e; border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:white; font-family:'Poppins',sans-serif; cursor:pointer; }
+.categories { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:20px; }
+.cat-btn { padding:8px 16px; border-radius:20px; border:1px solid rgba(30,144,255,0.4); background:transparent; color:#1E90FF; cursor:pointer; font-family:'Poppins',sans-serif; transition:0.3s; font-size:13px; }
+.cat-btn.active, .cat-btn:hover { background:#1E90FF; color:white; }
+.chat-box { width:100%; max-width:700px; background:#1a1a1a; border-radius:16px; border:1px solid rgba(255,255,255,0.05); padding:20px; min-height:400px; max-height:500px; overflow-y:auto; margin-bottom:16px; display:flex; flex-direction:column; gap:12px; }
+.msg { padding:12px 16px; border-radius:12px; max-width:85%; line-height:1.6; font-size:14px; }
+.msg.user { background:#1E90FF; align-self:flex-end; }
+.msg.ai { background:#2a2a2a; align-self:flex-start; }
+.msg.loading { opacity:0.5; }
+.input-row { display:flex; gap:10px; width:100%; max-width:700px; }
+input { flex:1; padding:14px; background:#1e1e1e; border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:white; font-family:'Poppins',sans-serif; font-size:14px; }
+input:focus { outline:none; border-color:#1E90FF; }
+button#send { padding:14px 24px; background:#1E90FF; border:none; border-radius:8px; color:white; cursor:pointer; font-family:'Poppins',sans-serif; font-weight:600; transition:0.3s; }
+button#send:hover { box-shadow:0 0 20px rgba(30,144,255,0.5); }
+</style>
+</head>
+<body>
+
+<h1>🌍 Student <span>Abroad</span> Assistant</h1>
+<p class="subtitle">AI помощник для иностранных студентов</p>
+
+<div class="controls">
+  <select id="country">
+    <option value="Turkey">🇹🇷 Турция</option>
+    <option value="Italy">🇮🇹 Италия</option>
+    <option value="Germany">🇩🇪 Германия</option>
+    <option value="USA">🇺🇸 США</option>
+  </select>
+</div>
+
+<div class="categories">
+  <button class="cat-btn active" onclick="setCategory(this, 'culture')">🎭 Культура</button>
+  <button class="cat-btn" onclick="setCategory(this, 'documents')">📄 Документы</button>
+  <button class="cat-btn" onclick="setCategory(this, 'language')">💬 Язык</button>
+  <button class="cat-btn" onclick="setCategory(this, 'university')">🎓 Университет</button>
+</div>
+
+<div class="chat-box" id="chat">
+  <div class="msg ai">👋 Привет! Я AI помощник для иностранных студентов. Выбери страну и категорию — и задай любой вопрос!</div>
+</div>
+
+<div class="input-row">
+  <input type="text" id="input" placeholder="Задай вопрос..." onkeydown="if(event.key==='Enter') sendMsg()">
+  <button id="send" onclick="sendMsg()">Отправить</button>
+</div>
+
+<script>
+const API_KEY = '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';
+let category = 'culture';
+
+function setCategory(btn, cat) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  category = cat;
+}
+
+async function sendMsg() {
+  const input = document.getElementById('input');
+  const chat = document.getElementById('chat');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const country = document.getElementById('country').value;
+
+  chat.innerHTML += `<div class="msg user">${text}</div>`;
+  chat.innerHTML += `<div class="msg ai loading" id="loading">⏳ Думаю...</div>`;
+  input.value = '';
+  chat.scrollTop = chat.scrollHeight;
+
+  const systemPrompt = `Ты AI помощник для иностранных студентов в ${country}. 
+  Категория помощи: ${category}. 
+  Отвечай кратко, дружелюбно и по делу. 
+  Если вопрос про культуру — объясни традиции и нормы поведения.
+  Если про документы — объясни простым языком что нужно делать.
+  Если про язык — помоги с переводом и объясни грамматику.
+  Если про университет — дай практические советы студенту.
+  Отвечай на том языке на котором задан вопрос.`;
+
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: text }
+        ],
+        max_tokens: 500
+      })
+    });
+
+    const data = await res.json();
+    const reply = data.choices[0].message.content;
+    document.getElementById('loading').remove();
+    chat.innerHTML += `<div class="msg ai">${reply}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  } catch(e) {
+    document.getElementById('loading').remove();
+    chat.innerHTML += `<div class="msg ai">❌ Ошибка. Проверь API ключ.</div>`;
+  }
+}
+</script>
+</body>
+</html>
