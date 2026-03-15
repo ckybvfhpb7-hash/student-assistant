@@ -7,50 +7,171 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
-body { background:#0f0f0f; color:white; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:40px 20px; }
+
+body {
+  color:white;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px 20px;
+  transition: background 1s ease;
+}
+
+.bg {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  transition: all 1.2s ease;
+}
+
+.bg::after {
+  content:'';
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.65);
+}
+
 h1 { font-size:32px; margin-bottom:8px; text-align:center; }
 h1 span { color:#1E90FF; }
 .subtitle { opacity:0.6; margin-bottom:30px; text-align:center; }
-.controls { display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; justify-content:center; }
-select { padding:10px 16px; background:#1e1e1e; border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:white; font-family:'Poppins',sans-serif; cursor:pointer; }
-.categories { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:20px; }
-.cat-btn { padding:8px 16px; border-radius:20px; border:1px solid rgba(30,144,255,0.4); background:transparent; color:#1E90FF; cursor:pointer; font-family:'Poppins',sans-serif; transition:0.3s; font-size:13px; }
-.cat-btn.active, .cat-btn:hover { background:#1E90FF; color:white; }
-.chat-box { width:100%; max-width:700px; background:#1a1a1a; border-radius:16px; border:1px solid rgba(255,255,255,0.05); padding:20px; min-height:400px; max-height:500px; overflow-y:auto; margin-bottom:16px; display:flex; flex-direction:column; gap:12px; }
-.msg { padding:12px 16px; border-radius:12px; max-width:85%; line-height:1.6; font-size:14px; }
+
+.countries {
+  display:flex;
+  gap:14px;
+  margin-bottom:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.country-card {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:16px 20px;
+  border-radius:14px;
+  border:2px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.05);
+  cursor:pointer;
+  transition:0.3s;
+  backdrop-filter:blur(10px);
+  min-width:90px;
+}
+
+.country-card:hover {
+  border-color: rgba(30,144,255,0.6);
+  transform: translateY(-4px);
+}
+
+.country-card.active {
+  border-color: #1E90FF;
+  background: rgba(30,144,255,0.15);
+}
+
+.country-card .flag { font-size:32px; }
+.country-card .name { font-size:13px; opacity:0.9; }
+
+.chat-box {
+  width:100%;
+  max-width:700px;
+  background:rgba(20,20,20,0.8);
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.05);
+  padding:20px;
+  min-height:400px;
+  max-height:450px;
+  overflow-y:auto;
+  margin-bottom:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  backdrop-filter:blur(10px);
+}
+
+.msg {
+  padding:12px 16px;
+  border-radius:12px;
+  max-width:85%;
+  line-height:1.6;
+  font-size:14px;
+}
+
 .msg.user { background:#1E90FF; align-self:flex-end; }
-.msg.ai { background:#2a2a2a; align-self:flex-start; }
-.msg.loading { opacity:0.5; }
-.input-row { display:flex; gap:10px; width:100%; max-width:700px; }
-input { flex:1; padding:14px; background:#1e1e1e; border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:white; font-family:'Poppins',sans-serif; font-size:14px; }
+.msg.ai { background:rgba(40,40,40,0.9); align-self:flex-start; }
+
+.input-row {
+  display:flex;
+  gap:10px;
+  width:100%;
+  max-width:700px;
+}
+
+input {
+  flex:1;
+  padding:14px;
+  background:rgba(30,30,30,0.9);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;
+  color:white;
+  font-family:'Poppins',sans-serif;
+  font-size:14px;
+  backdrop-filter:blur(10px);
+}
+
 input:focus { outline:none; border-color:#1E90FF; }
-button#send { padding:14px 24px; background:#1E90FF; border:none; border-radius:8px; color:white; cursor:pointer; font-family:'Poppins',sans-serif; font-weight:600; transition:0.3s; }
+
+button#send {
+  padding:14px 24px;
+  background:#1E90FF;
+  border:none;
+  border-radius:8px;
+  color:white;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  font-weight:600;
+  transition:0.3s;
+}
+
 button#send:hover { box-shadow:0 0 20px rgba(30,144,255,0.5); }
 </style>
 </head>
 <body>
 
+<div class="bg" id="bg"></div>
+
 <h1>🌍 Student <span>Abroad</span> Assistant</h1>
 <p class="subtitle">AI помощник для иностранных студентов</p>
 
-<div class="controls">
-  <select id="country">
-    <option value="Turkey">🇹🇷 Турция</option>
-    <option value="Italy">🇮🇹 Италия</option>
-    <option value="Germany">🇩🇪 Германия</option>
-    <option value="USA">🇺🇸 США</option>
-  </select>
-</div>
-
-<div class="categories">
-  <button class="cat-btn active" onclick="setCategory(this, 'culture')">🎭 Культура</button>
-  <button class="cat-btn" onclick="setCategory(this, 'documents')">📄 Документы</button>
-  <button class="cat-btn" onclick="setCategory(this, 'language')">💬 Язык</button>
-  <button class="cat-btn" onclick="setCategory(this, 'university')">🎓 Университет</button>
+<div class="countries">
+  <div class="country-card active" onclick="setCountry(this, 'Turkey')">
+    <span class="flag">🇹🇷</span>
+    <span class="name">Турция</span>
+  </div>
+  <div class="country-card" onclick="setCountry(this, 'Italy')">
+    <span class="flag">🇮🇹</span>
+    <span class="name">Италия</span>
+  </div>
+  <div class="country-card" onclick="setCountry(this, 'Germany')">
+    <span class="flag">🇩🇪</span>
+    <span class="name">Германия</span>
+  </div>
+  <div class="country-card" onclick="setCountry(this, 'USA')">
+    <span class="flag">🇺🇸</span>
+    <span class="name">США</span>
+  </div>
+  <div class="country-card" onclick="setCountry(this, 'France')">
+    <span class="flag">🇫🇷</span>
+    <span class="name">Франция</span>
+  </div>
 </div>
 
 <div class="chat-box" id="chat">
-  <div class="msg ai">👋 Привет! Я AI помощник для иностранных студентов. Выбери страну и категорию — и задай любой вопрос!</div>
+  <div class="msg ai">👋 Привет! Выбери страну и задай любой вопрос — про культуру, документы, язык или университет. Я помогу!</div>
 </div>
 
 <div class="input-row">
@@ -59,13 +180,24 @@ button#send:hover { box-shadow:0 0 20px rgba(30,144,255,0.5); }
 </div>
 
 <script>
-const API_KEY = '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';
-let category = 'culture';
+const API_KEY = 'ВАШ_КЛЮЧ';
 
-function setCategory(btn, cat) {
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  category = cat;
+const backgrounds = {
+  'Turkey': 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=1920&q=80',
+  'Italy': 'https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=1920&q=80',
+  'Germany': 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=1920&q=80',
+  'USA': 'https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=1920&q=80',
+  'France': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1920&q=80'
+};
+
+let currentCountry = 'Turkey';
+document.getElementById('bg').style.backgroundImage = `url('${backgrounds['Turkey']}')`;
+
+function setCountry(card, country) {
+  document.querySelectorAll('.country-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+  currentCountry = country;
+  document.getElementById('bg').style.backgroundImage = `url('${backgrounds[country]}')`;
 }
 
 async function sendMsg() {
@@ -74,20 +206,14 @@ async function sendMsg() {
   const text = input.value.trim();
   if (!text) return;
 
-  const country = document.getElementById('country').value;
-
   chat.innerHTML += `<div class="msg user">${text}</div>`;
-  chat.innerHTML += `<div class="msg ai loading" id="loading">⏳ Думаю...</div>`;
+  chat.innerHTML += `<div class="msg ai" id="loading">⏳ Думаю...</div>`;
   input.value = '';
   chat.scrollTop = chat.scrollHeight;
 
-  const systemPrompt = `Ты AI помощник для иностранных студентов в ${country}. 
-  Категория помощи: ${category}. 
-  Отвечай кратко, дружелюбно и по делу. 
-  Если вопрос про культуру — объясни традиции и нормы поведения.
-  Если про документы — объясни простым языком что нужно делать.
-  Если про язык — помоги с переводом и объясни грамматику.
-  Если про университет — дай практические советы студенту.
+  const systemPrompt = `Ты AI помощник для иностранных студентов в ${currentCountry}. 
+  Помогай с вопросами про культуру, документы, язык и университет.
+  Отвечай кратко, дружелюбно и по делу.
   Отвечай на том языке на котором задан вопрос.`;
 
   try {
@@ -114,7 +240,7 @@ async function sendMsg() {
     chat.scrollTop = chat.scrollHeight;
   } catch(e) {
     document.getElementById('loading').remove();
-    chat.innerHTML += `<div class="msg ai">❌ Ошибка. Проверь API ключ.</div>`;
+    chat.innerHTML += `<div class="msg ai">❌ Ошибка. Попробуй ещё раз.</div>`;
   }
 }
 </script>
