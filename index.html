@@ -12,9 +12,7 @@ body {
   color:white;
   min-height:100vh;
   display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding:40px 20px;
+  overflow:hidden;
 }
 
 .bg {
@@ -35,39 +33,227 @@ body {
   background: rgba(0,0,0,0.65);
 }
 
-h1 { font-size:32px; margin-bottom:8px; text-align:center; }
-h1 span { color:#1E90FF; }
-.subtitle { opacity:0.6; margin-bottom:20px; text-align:center; }
-
-/* ЯЗЫК ИНТЕРФЕЙСА */
-.lang-bar {
-  display:flex;
-  gap:8px;
-  margin-bottom:20px;
-  flex-wrap:wrap;
-  justify-content:center;
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top:0; left:-280px;
+  width:280px;
+  height:100vh;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255,255,255,0.08);
+  transition: 0.3s;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
 }
 
-.lang-btn {
-  padding:6px 14px;
-  border-radius:20px;
-  border:1px solid rgba(255,255,255,0.15);
+.sidebar.open { left:0; }
+
+.sidebar-header {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+  padding-bottom:16px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-header h3 { font-size:16px; opacity:0.9; }
+
+.sidebar-actions {
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.sidebar-btn {
+  flex:1;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.1);
   background:rgba(255,255,255,0.05);
   color:white;
   cursor:pointer;
   font-family:'Poppins',sans-serif;
   font-size:12px;
   transition:0.3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+
+.sidebar-btn:hover { background:rgba(30,144,255,0.2); border-color:#1E90FF; }
+
+.search-box {
+  padding:10px 14px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;
+  color:white;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  margin-bottom:16px;
+  width:100%;
+}
+
+.search-box:focus { outline:none; border-color:#1E90FF; }
+
+.chat-history { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
+
+.history-item {
+  padding:10px 14px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.06);
+  cursor:pointer;
+  font-size:13px;
+  opacity:0.8;
+  transition:0.2s;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.history-item:hover { background:rgba(30,144,255,0.15); opacity:1; }
+
+.sidebar-footer {
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  margin-top:10px;
+}
+
+.create-account-btn {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid rgba(30,144,255,0.4);
+  background:rgba(30,144,255,0.1);
+  color:#1E90FF;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.create-account-btn:hover { background:rgba(30,144,255,0.25); }
+
+/* LANG PANEL */
+.lang-panel {
+  position: fixed;
+  top:0; right:-160px;
+  width:160px;
+  height:100vh;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+  border-left: 1px solid rgba(255,255,255,0.08);
+  transition: 0.3s;
+  z-index:90;
+  display:flex;
+  flex-direction:column;
+  padding:20px 14px;
+  gap:8px;
+}
+
+.lang-panel.visible { right:0; }
+
+.lang-panel-title {
+  font-size:11px;
+  opacity:0.5;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+
+.lang-btn {
+  padding:9px 12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.04);
+  color:white;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  transition:0.2s;
+  text-align:left;
+}
+
+.lang-btn:hover { background:rgba(30,144,255,0.15); }
+.lang-btn.active { background:rgba(30,144,255,0.2); border-color:#1E90FF; color:#1E90FF; }
+
+/* MAIN */
+.main {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px 20px 20px;
+  min-height:100vh;
+  overflow-y:auto;
+}
+
+/* TOP BAR */
+.topbar {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.burger-btn {
+  background:none;
+  border:none;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:8px;
+}
+
+.burger-btn span {
+  display:block;
+  width:24px;
+  height:2px;
+  background:white;
+  border-radius:2px;
+  transition:0.3s;
+}
+
+.lang-toggle {
+  padding:8px 14px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.05);
+  color:white;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  transition:0.2s;
   backdrop-filter:blur(10px);
 }
 
-.lang-btn:hover { border-color:rgba(30,144,255,0.6); }
-.lang-btn.active { background:#1E90FF; border-color:#1E90FF; }
+.lang-toggle:hover { border-color:#1E90FF; }
+
+h1 { font-size:30px; margin-bottom:6px; text-align:center; }
+h1 span { color:#1E90FF; }
+.subtitle { opacity:0.6; margin-bottom:24px; text-align:center; font-size:14px; }
+
+.country-label {
+  font-size:12px;
+  opacity:0.5;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
 
 .countries {
   display:flex;
-  gap:14px;
-  margin-bottom:30px;
+  gap:12px;
+  margin-bottom:24px;
   flex-wrap:wrap;
   justify-content:center;
 }
@@ -77,40 +263,32 @@ h1 span { color:#1E90FF; }
   flex-direction:column;
   align-items:center;
   gap:8px;
-  padding:16px 20px;
+  padding:14px 18px;
   border-radius:14px;
   border:2px solid rgba(255,255,255,0.1);
   background:rgba(255,255,255,0.05);
   cursor:pointer;
   transition:0.3s;
   backdrop-filter:blur(10px);
-  min-width:90px;
+  min-width:85px;
 }
 
-.country-card:hover {
-  border-color: rgba(30,144,255,0.6);
-  transform: translateY(-4px);
-}
-
-.country-card.active {
-  border-color: #1E90FF;
-  background: rgba(30,144,255,0.15);
-}
-
-.country-card .flag { font-size:32px; }
-.country-card .name { font-size:13px; opacity:0.9; }
+.country-card:hover { border-color:rgba(30,144,255,0.6); transform:translateY(-4px); }
+.country-card.active { border-color:#1E90FF; background:rgba(30,144,255,0.15); }
+.country-card .flag { font-size:28px; }
+.country-card .name { font-size:12px; opacity:0.9; }
 
 .chat-box {
   width:100%;
-  max-width:700px;
-  background:rgba(20,20,20,0.8);
+  max-width:680px;
+  background:rgba(15,15,15,0.8);
   border-radius:16px;
-  border:1px solid rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.06);
   padding:20px;
-  min-height:400px;
-  max-height:450px;
+  min-height:350px;
+  max-height:400px;
   overflow-y:auto;
-  margin-bottom:16px;
+  margin-bottom:14px;
   display:flex;
   flex-direction:column;
   gap:12px;
@@ -118,7 +296,7 @@ h1 span { color:#1E90FF; }
 }
 
 .msg {
-  padding:12px 16px;
+  padding:11px 15px;
   border-radius:12px;
   max-width:85%;
   line-height:1.6;
@@ -126,54 +304,82 @@ h1 span { color:#1E90FF; }
 }
 
 .msg.user { background:#1E90FF; align-self:flex-end; }
-.msg.ai { background:rgba(40,40,40,0.9); align-self:flex-start; }
+.msg.ai { background:rgba(35,35,35,0.95); align-self:flex-start; }
 
 .input-row {
   display:flex;
   gap:10px;
   width:100%;
-  max-width:700px;
+  max-width:680px;
 }
 
-input {
+input#input {
   flex:1;
-  padding:14px;
-  background:rgba(30,30,30,0.9);
+  padding:13px 16px;
+  background:rgba(20,20,20,0.9);
   border:1px solid rgba(255,255,255,0.1);
-  border-radius:8px;
+  border-radius:10px;
   color:white;
   font-family:'Poppins',sans-serif;
   font-size:14px;
+  backdrop-filter:blur(10px);
 }
 
-input:focus { outline:none; border-color:#1E90FF; }
+input#input:focus { outline:none; border-color:#1E90FF; }
 
 button#send {
-  padding:14px 24px;
+  padding:13px 22px;
   background:#1E90FF;
   border:none;
-  border-radius:8px;
+  border-radius:10px;
   color:white;
   cursor:pointer;
   font-family:'Poppins',sans-serif;
   font-weight:600;
   transition:0.3s;
+  font-size:14px;
 }
 
 button#send:hover { box-shadow:0 0 20px rgba(30,144,255,0.5); }
+
+.overlay {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.4);
+  z-index:99;
+}
+
+.overlay.show { display:block; }
 </style>
 </head>
 <body>
 
 <div class="bg" id="bg"></div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 
-<h1>🌍 Student <span>Abroad</span> Assistant</h1>
-<p class="subtitle" id="subtitle">AI помощник для иностранных студентов</p>
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h3>💬 Chats</h3>
+  </div>
+  <div class="sidebar-actions">
+    <button class="sidebar-btn" onclick="newChat()">✏️ <span id="btn-new">Новый чат</span></button>
+    <button class="sidebar-btn" onclick="toggleSearch()">🔍 <span id="btn-search">Поиск</span></button>
+  </div>
+  <input type="text" class="search-box" id="search-input" placeholder="Поиск чатов..." style="display:none" oninput="searchChats(this.value)">
+  <div class="chat-history" id="chat-history"></div>
+  <div class="sidebar-footer">
+    <button class="create-account-btn" id="btn-account" onclick="alert('Coming soon!')">👤 Создать аккаунт</button>
+  </div>
+</div>
 
-<!-- ВЫБОР ЯЗЫКА ИНТЕРФЕЙСА -->
-<div class="lang-bar">
-  <button class="lang-btn active" onclick="setLang('ru', this)">🇷🇺 Рус</button>
-  <button class="lang-btn" onclick="setLang('en', this)">🇬🇧 Eng</button>
+<!-- LANG PANEL -->
+<div class="lang-panel" id="lang-panel">
+  <div class="lang-panel-title" id="lang-title">Язык</div>
+  <button class="lang-btn active" onclick="setLang('ru', this)">🇷🇺 Русский</button>
+  <button class="lang-btn" onclick="setLang('en', this)">🇬🇧 English</button>
   <button class="lang-btn" onclick="setLang('tr', this)">🇹🇷 Türkçe</button>
   <button class="lang-btn" onclick="setLang('it', this)">🇮🇹 Italiano</button>
   <button class="lang-btn" onclick="setLang('de', this)">🇩🇪 Deutsch</button>
@@ -181,36 +387,46 @@ button#send:hover { box-shadow:0 0 20px rgba(30,144,255,0.5); }
   <button class="lang-btn" onclick="setLang('ar', this)">🇸🇦 العربية</button>
 </div>
 
-<div class="countries">
-  <div class="country-card active" onclick="setCountry(this, 'Turkey')">
-    <span class="flag">🇹🇷</span>
-    <span class="name">Турция</span>
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <button class="burger-btn" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+    <button class="lang-toggle" onclick="toggleLang()" id="lang-toggle">🌐 Язык</button>
   </div>
-  <div class="country-card" onclick="setCountry(this, 'Italy')">
-    <span class="flag">🇮🇹</span>
-    <span class="name">Италия</span>
-  </div>
-  <div class="country-card" onclick="setCountry(this, 'Germany')">
-    <span class="flag">🇩🇪</span>
-    <span class="name">Германия</span>
-  </div>
-  <div class="country-card" onclick="setCountry(this, 'USA')">
-    <span class="flag">🇺🇸</span>
-    <span class="name">США</span>
-  </div>
-  <div class="country-card" onclick="setCountry(this, 'France')">
-    <span class="flag">🇫🇷</span>
-    <span class="name">Франция</span>
-  </div>
-</div>
 
-<div class="chat-box" id="chat">
-  <div class="msg ai" id="welcome-msg">👋 Привет! Выбери страну и задай любой вопрос — про культуру, документы, язык или университет. Я помогу!</div>
-</div>
+  <h1>🌍 Student <span>Abroad</span> Assistant</h1>
+  <p class="subtitle" id="subtitle">AI помощник для иностранных студентов</p>
 
-<div class="input-row">
-  <input type="text" id="input" placeholder="Задай вопрос..." onkeydown="if(event.key==='Enter') sendMsg()">
-  <button id="send" onclick="sendMsg()">Отправить</button>
+  <p class="country-label" id="country-label">Выбери страну</p>
+
+  <div class="countries">
+    <div class="country-card active" onclick="setCountry(this, 'Turkey')">
+      <span class="flag">🇹🇷</span><span class="name">Турция</span>
+    </div>
+    <div class="country-card" onclick="setCountry(this, 'Italy')">
+      <span class="flag">🇮🇹</span><span class="name">Италия</span>
+    </div>
+    <div class="country-card" onclick="setCountry(this, 'Germany')">
+      <span class="flag">🇩🇪</span><span class="name">Германия</span>
+    </div>
+    <div class="country-card" onclick="setCountry(this, 'USA')">
+      <span class="flag">🇺🇸</span><span class="name">США</span>
+    </div>
+    <div class="country-card" onclick="setCountry(this, 'France')">
+      <span class="flag">🇫🇷</span><span class="name">Франция</span>
+    </div>
+  </div>
+
+  <div class="chat-box" id="chat">
+    <div class="msg ai" id="welcome-msg">👋 Привет! Выбери страну и задай любой вопрос — про культуру, документы, язык или университет. Я помогу!</div>
+  </div>
+
+  <div class="input-row">
+    <input type="text" id="input" placeholder="Задай вопрос..." onkeydown="if(event.key==='Enter') sendMsg()">
+    <button id="send" onclick="sendMsg()">Отправить</button>
+  </div>
 </div>
 
 <script>
@@ -227,80 +443,154 @@ const backgrounds = {
 const translations = {
   ru: {
     subtitle: 'AI помощник для иностранных студентов',
-    welcome: '👋 Привет! Выбери страну и задай любой вопрос — про культуру, документы, язык или университет. Я помогу!',
+    welcome: '👋 Привет! Выбери страну и задай любой вопрос. Я помогу!',
     placeholder: 'Задай вопрос...',
     send: 'Отправить',
     thinking: '⏳ Думаю...',
     error: '❌ Ошибка. Попробуй ещё раз.',
     countries: ['Турция', 'Италия', 'Германия', 'США', 'Франция'],
-    lang: 'ru'
+    countryLabel: 'Выбери страну',
+    langTitle: 'Язык',
+    langToggle: '🌐 Язык',
+    btnNew: 'Новый чат',
+    btnSearch: 'Поиск',
+    btnAccount: '👤 Создать аккаунт',
+    searchPlaceholder: 'Поиск чатов...'
   },
   en: {
     subtitle: 'AI assistant for international students',
-    welcome: '👋 Hello! Choose a country and ask any question — about culture, documents, language or university. I will help!',
+    welcome: '👋 Hello! Choose a country and ask any question. I will help!',
     placeholder: 'Ask a question...',
     send: 'Send',
     thinking: '⏳ Thinking...',
     error: '❌ Error. Please try again.',
     countries: ['Turkey', 'Italy', 'Germany', 'USA', 'France'],
-    lang: 'en'
+    countryLabel: 'Choose a country',
+    langTitle: 'Language',
+    langToggle: '🌐 Language',
+    btnNew: 'New chat',
+    btnSearch: 'Search',
+    btnAccount: '👤 Create account',
+    searchPlaceholder: 'Search chats...'
   },
   tr: {
     subtitle: 'Uluslararası öğrenciler için AI asistan',
-    welcome: '👋 Merhaba! Bir ülke seç ve kültür, belgeler, dil veya üniversite hakkında herhangi bir soru sor. Yardımcı olacağım!',
+    welcome: '👋 Merhaba! Bir ülke seç ve soru sor. Yardımcı olacağım!',
     placeholder: 'Soru sor...',
     send: 'Gönder',
     thinking: '⏳ Düşünüyorum...',
-    error: '❌ Hata. Lütfen tekrar deneyin.',
+    error: '❌ Hata. Tekrar deneyin.',
     countries: ['Türkiye', 'İtalya', 'Almanya', 'ABD', 'Fransa'],
-    lang: 'tr'
+    countryLabel: 'Ülke seç',
+    langTitle: 'Dil',
+    langToggle: '🌐 Dil',
+    btnNew: 'Yeni sohbet',
+    btnSearch: 'Ara',
+    btnAccount: '👤 Hesap oluştur',
+    searchPlaceholder: 'Sohbet ara...'
   },
   it: {
     subtitle: 'Assistente AI per studenti internazionali',
-    welcome: '👋 Ciao! Scegli un paese e fai qualsiasi domanda — sulla cultura, i documenti, la lingua o l\'università. Ti aiuterò!',
+    welcome: '👋 Ciao! Scegli un paese e fai una domanda. Ti aiuterò!',
     placeholder: 'Fai una domanda...',
     send: 'Invia',
     thinking: '⏳ Sto pensando...',
     error: '❌ Errore. Riprova.',
     countries: ['Turchia', 'Italia', 'Germania', 'USA', 'Francia'],
-    lang: 'it'
+    countryLabel: 'Scegli un paese',
+    langTitle: 'Lingua',
+    langToggle: '🌐 Lingua',
+    btnNew: 'Nuova chat',
+    btnSearch: 'Cerca',
+    btnAccount: '👤 Crea account',
+    searchPlaceholder: 'Cerca chat...'
   },
   de: {
     subtitle: 'KI-Assistent für internationale Studierende',
-    welcome: '👋 Hallo! Wähle ein Land und stelle eine Frage — über Kultur, Dokumente, Sprache oder Universität. Ich helfe dir!',
+    welcome: '👋 Hallo! Wähle ein Land und stelle eine Frage. Ich helfe dir!',
     placeholder: 'Frage stellen...',
     send: 'Senden',
     thinking: '⏳ Ich denke...',
     error: '❌ Fehler. Bitte versuche es erneut.',
     countries: ['Türkei', 'Italien', 'Deutschland', 'USA', 'Frankreich'],
-    lang: 'de'
+    countryLabel: 'Land wählen',
+    langTitle: 'Sprache',
+    langToggle: '🌐 Sprache',
+    btnNew: 'Neuer Chat',
+    btnSearch: 'Suche',
+    btnAccount: '👤 Konto erstellen',
+    searchPlaceholder: 'Chats suchen...'
   },
   fr: {
     subtitle: 'Assistant IA pour étudiants internationaux',
-    welcome: '👋 Bonjour! Choisissez un pays et posez n\'importe quelle question — sur la culture, les documents, la langue ou l\'université. Je vous aiderai!',
+    welcome: '👋 Bonjour! Choisissez un pays et posez une question. Je vous aiderai!',
     placeholder: 'Posez une question...',
     send: 'Envoyer',
     thinking: '⏳ Je réfléchis...',
     error: '❌ Erreur. Veuillez réessayer.',
     countries: ['Turquie', 'Italie', 'Allemagne', 'États-Unis', 'France'],
-    lang: 'fr'
+    countryLabel: 'Choisir un pays',
+    langTitle: 'Langue',
+    langToggle: '🌐 Langue',
+    btnNew: 'Nouveau chat',
+    btnSearch: 'Recherche',
+    btnAccount: '👤 Créer un compte',
+    searchPlaceholder: 'Rechercher des chats...'
   },
   ar: {
     subtitle: 'مساعد الذكاء الاصطناعي للطلاب الدوليين',
-    welcome: '👋 مرحباً! اختر دولة واطرح أي سؤال — حول الثقافة أو الوثائق أو اللغة أو الجامعة. سأساعدك!',
+    welcome: '👋 مرحباً! اختر دولة واطرح سؤالاً. سأساعدك!',
     placeholder: 'اطرح سؤالاً...',
     send: 'إرسال',
     thinking: '⏳ أفكر...',
     error: '❌ خطأ. حاول مرة أخرى.',
     countries: ['تركيا', 'إيطاليا', 'ألمانيا', 'الولايات المتحدة', 'فرنسا'],
-    lang: 'ar'
+    countryLabel: 'اختر دولة',
+    langTitle: 'اللغة',
+    langToggle: '🌐 اللغة',
+    btnNew: 'محادثة جديدة',
+    btnSearch: 'بحث',
+    btnAccount: '👤 إنشاء حساب',
+    searchPlaceholder: 'البحث في المحادثات...'
   }
 };
 
 let currentCountry = 'Turkey';
 let currentLang = 'ru';
+let currentMessages = [];
+let chats = JSON.parse(localStorage.getItem('chats') || '[]');
+let langPanelOpen = false;
+let searchVisible = false;
 
 document.getElementById('bg').style.backgroundImage = `url('${backgrounds['Turkey']}')`;
+renderHistory();
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function toggleLang() {
+  langPanelOpen = !langPanelOpen;
+  document.getElementById('lang-panel').classList.toggle('visible', langPanelOpen);
+}
+
+function toggleSearch() {
+  searchVisible = !searchVisible;
+  document.getElementById('search-input').style.display = searchVisible ? 'block' : 'none';
+}
+
+function searchChats(query) {
+  const items = document.querySelectorAll('.history-item');
+  items.forEach(item => {
+    item.style.display = item.textContent.toLowerCase().includes(query.toLowerCase()) ? 'block' : 'none';
+  });
+}
 
 function setLang(lang, btn) {
   currentLang = lang;
@@ -311,13 +601,15 @@ function setLang(lang, btn) {
   document.getElementById('input').placeholder = t.placeholder;
   document.getElementById('send').textContent = t.send;
   document.getElementById('welcome-msg').textContent = t.welcome;
-  const names = document.querySelectorAll('.country-card .name');
-  names.forEach((n, i) => n.textContent = t.countries[i]);
-  if (lang === 'ar') {
-    document.body.style.direction = 'rtl';
-  } else {
-    document.body.style.direction = 'ltr';
-  }
+  document.getElementById('country-label').textContent = t.countryLabel;
+  document.getElementById('lang-title').textContent = t.langTitle;
+  document.getElementById('lang-toggle').textContent = t.langToggle;
+  document.getElementById('btn-new').textContent = t.btnNew;
+  document.getElementById('btn-search').textContent = t.btnSearch;
+  document.getElementById('btn-account').textContent = t.btnAccount;
+  document.getElementById('search-input').placeholder = t.searchPlaceholder;
+  document.querySelectorAll('.country-card .name').forEach((n, i) => n.textContent = t.countries[i]);
+  document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
 }
 
 function setCountry(card, country) {
@@ -327,6 +619,44 @@ function setCountry(card, country) {
   document.getElementById('bg').style.backgroundImage = `url('${backgrounds[country]}')`;
 }
 
+function newChat() {
+  if (currentMessages.length > 0) saveChat();
+  currentMessages = [];
+  const chat = document.getElementById('chat');
+  chat.innerHTML = `<div class="msg ai" id="welcome-msg">${translations[currentLang].welcome}</div>`;
+  closeSidebar();
+}
+
+function saveChat() {
+  if (currentMessages.length === 0) return;
+  const firstMsg = currentMessages[0].content.substring(0, 40) + '...';
+  chats.unshift({ title: firstMsg, messages: currentMessages, country: currentCountry, date: new Date().toISOString() });
+  if (chats.length > 20) chats.pop();
+  localStorage.setItem('chats', JSON.stringify(chats));
+  renderHistory();
+}
+
+function loadChat(index) {
+  const chat = chats[index];
+  currentMessages = chat.messages;
+  currentCountry = chat.country;
+  const chatBox = document.getElementById('chat');
+  chatBox.innerHTML = '';
+  chat.messages.forEach(m => {
+    chatBox.innerHTML += `<div class="msg ${m.role === 'user' ? 'user' : 'ai'}">${m.content}</div>`;
+  });
+  chatBox.scrollTop = chatBox.scrollHeight;
+  closeSidebar();
+}
+
+function renderHistory() {
+  const container = document.getElementById('chat-history');
+  container.innerHTML = '';
+  chats.forEach((chat, i) => {
+    container.innerHTML += `<div class="history-item" onclick="loadChat(${i})">${chat.title}</div>`;
+  });
+}
+
 async function sendMsg() {
   const input = document.getElementById('input');
   const chat = document.getElementById('chat');
@@ -334,6 +664,7 @@ async function sendMsg() {
   if (!text) return;
 
   const t = translations[currentLang];
+  currentMessages.push({ role: 'user', content: text });
 
   chat.innerHTML += `<div class="msg user">${text}</div>`;
   chat.innerHTML += `<div class="msg ai" id="loading">${t.thinking}</div>`;
@@ -356,7 +687,7 @@ async function sendMsg() {
         model: 'llama-3.3-70b-versatile',
         messages: [
           { role: 'system', content: systemPrompt },
-          { role: 'user', content: text }
+          ...currentMessages
         ],
         max_tokens: 500
       })
@@ -364,9 +695,11 @@ async function sendMsg() {
 
     const data = await res.json();
     const reply = data.choices[0].message.content;
+    currentMessages.push({ role: 'assistant', content: reply });
     document.getElementById('loading').remove();
     chat.innerHTML += `<div class="msg ai">${reply}</div>`;
     chat.scrollTop = chat.scrollHeight;
+    saveChat();
   } catch(e) {
     document.getElementById('loading').remove();
     chat.innerHTML += `<div class="msg ai">${t.error}</div>`;
