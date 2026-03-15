@@ -352,6 +352,44 @@ button#send:hover { box-shadow:0 0 20px rgba(30,144,255,0.5); }
 }
 
 .overlay.show { display:block; }
+/* CENTERED INPUT STATE */
+.main {
+  transition: 0.5s ease;
+}
+
+.chat-box {
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.main:not(.active) .chat-box {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+}
+
+.main:not(.active) .country-label,
+.main:not(.active) .countries {
+  margin-bottom: 40px;
+}
+
+.main:not(.active) .input-row {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 600px;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+}
+
+.main.active .input-row {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
 </style>
 </head>
 <body>
@@ -424,7 +462,7 @@ button#send:hover { box-shadow:0 0 20px rgba(30,144,255,0.5); }
   </div>
 
   <div class="input-row">
-    <input type="text" id="input" placeholder="Задай вопрос..." onkeydown="if(event.key==='Enter') sendMsg()">
+   <input type="text" id="input" placeholder="Задай вопрос..." onkeydown="if(event.key==='Enter') sendMsg()" onfocus="activateChat()">
     <button id="send" onclick="sendMsg()">Отправить</button>
   </div>
 </div>
@@ -573,12 +611,15 @@ function toggleSidebar() {
 function closeSidebar() {
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('overlay').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+  langPanelOpen = false;
 }
 
 function toggleLang() {
   langPanelOpen = !langPanelOpen;
   document.getElementById('lang-panel').classList.toggle('visible', langPanelOpen);
-}
+  document.getElementById('overlay').classList.toggle('show', langPanelOpen);
+}  
 
 function toggleSearch() {
   searchVisible = !searchVisible;
@@ -656,13 +697,16 @@ function renderHistory() {
     container.innerHTML += `<div class="history-item" onclick="loadChat(${i})">${chat.title}</div>`;
   });
 }
-
+function activateChat() {
+  document.querySelector('.main').classList.add('active');
+}
 async function sendMsg() {
   const input = document.getElementById('input');
   const chat = document.getElementById('chat');
   const text = input.value.trim();
   if (!text) return;
-
+  activateChat(); 
+  
   const t = translations[currentLang];
   currentMessages.push({ role: 'user', content: text });
 
@@ -694,12 +738,24 @@ async function sendMsg() {
     });
 
     const data = await res.json();
-    const reply = data.choices[0].message.content;
-    currentMessages.push({ role: 'assistant', content: reply });
-    document.getElementById('loading').remove();
-    chat.innerHTML += `<div class="msg ai">${reply}</div>`;
-    chat.scrollTop = chat.scrollHeight;
+  const reply = data.choices[0].message.content;
+currentMessages.push({ role: 'assistant', content: reply });
+document.getElementById('loading').remove();
+
+const msgEl = document.createElement('div');
+msgEl.classList.add('msg', 'ai');
+chat.appendChild(msgEl);
+
+let i = 0;
+const interval = setInterval(() => {
+  msgEl.textContent += reply[i];
+  i++;
+  chat.scrollTop = chat.scrollHeight;
+  if (i >= reply.length) {
+    clearInterval(interval);
     saveChat();
+  }
+}, 15);
   } catch(e) {
     document.getElementById('loading').remove();
     chat.innerHTML += `<div class="msg ai">${t.error}</div>`;
